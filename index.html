@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart To-Do</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <h1>Smart To-Do</h1>
+            <p id="date-display">Today is a great day!</p>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-num" id="stat-total">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="stat-completed">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="stat-pending">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="input-section">
+            <form id="todo-form">
+                <div class="input-wrapper">
+                    <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off" required>
+                    <button type="submit" id="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="options-wrapper">
+                    <select id="category-select" class="custom-select">
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Health">Health</option>
+                    </select>
+                    <select id="priority-select" class="custom-select">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <section class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <section class="todo-list-section">
+            <ul id="todo-list">
+                <!-- To-Do items will be injected here via JavaScript -->
+            </ul>
+            
+            <div id="empty-state" class="empty-state hidden">
+                <i class="fas fa-clipboard-list empty-icon"></i>
+                <p>No tasks found. Time to relax or add a new one!</p>
+            </div>
+        </section>
+        
+        <div class="developer-credit">
+            <p>Developed by <span class="highlight-name">Sanjid Alam</span></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
